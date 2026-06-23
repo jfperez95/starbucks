@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="StarBucks.Application/StarBucks.Application.csproj" />
+    <Project Path="Starbucks.Domain/Starbucks.Domain.csproj" />
+    <Project Path="StarBucks.Infraestructure/StarBucks.Infraestructure.csproj" />
+    <Project Path="StartBucks.api/StartBucks.api.csproj" />
+  </Folder>
+</Solution>
