@@ -12,5 +12,7 @@ namespace Starbucks.Domain
         public int CategoryId { get; set; }
         public string? Image { get; set; }
         public Category? Category { get; set; }
+        public ICollection<Ingredients> Ingredients { get; set; } = [];
+        public ICollection<CoffeIngredient> CoffeIngredients { get; set; } = [];
     }
 }

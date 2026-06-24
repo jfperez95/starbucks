@@ -8,5 +8,7 @@ namespace Starbucks.Domain
     {
         public Guid IngredientId { get; set; }
         public Guid CoffeId { get; set; }
+        public Ingredients? Ingredient { get; set; }
+        public Coffe Coffe { get; set; }
     }
 }

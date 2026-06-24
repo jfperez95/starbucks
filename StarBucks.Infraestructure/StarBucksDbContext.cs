@@ -23,6 +23,31 @@ namespace StarBucks.Infraestructure
             modelBuilder.Entity<Coffe>()
                 .Property(c => c.Price)
                 .HasPrecision(10, 2);
+
+            modelBuilder.Entity<Coffe>()
+                .HasMany(ing => ing.Ingredients)
+                .WithMany(i => i.Coffes)
+                .UsingEntity<CoffeIngredient>(
+                    j => j
+                        .HasOne(ci => ci.Ingredient)
+                        .WithMany(i => i.CoffeIngredients)
+                        .HasForeignKey(ci => ci.IngredientId),
+                    j => j
+                        .HasOne(p => p.Coffe)
+                        .WithMany(c => c.CoffeIngredients)
+                        .HasForeignKey(ci => ci.CoffeId),
+                    j =>
+                    {
+                        j.HasKey(t => new { t.CoffeId, t.IngredientId });
+                    }
+                );
+
+            modelBuilder.Entity<Category>().HasData(GetCategories());
+        }
+
+        private IEnumerable<Category> GetCategories()
+        {
+            return Enum.GetValues<CategoryEnum>().Select(p => Category.Create((int)p));
         }
     }
 }
