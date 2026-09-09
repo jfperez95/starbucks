@@ -3,7 +3,7 @@ using Starbucks.Domain;
 
 namespace StarBucks.Infraestructure
 {
-    public class StarBucksDbContext : DbContext
+    public class StarBucksDbContext(DbContextOptions options) : DbContext(options)
     {
         public required DbSet<Category> Categories { get; set; }
         public required DbSet<Coffe> Coffes { get; set; }
